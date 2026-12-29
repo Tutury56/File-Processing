@@ -1,0 +1,11 @@
+# Code tiers (pas le mien) et ancien brouillon
+File_Processing/
+UI/
+
+# Sorties générées par les scripts (contiennent le contenu de ma bibliothèque)
+*.csv
+*.txt
+Organisation/
+Rapport*
+
+__pycache__/
