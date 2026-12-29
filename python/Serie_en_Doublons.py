@@ -3,7 +3,7 @@
 import fnmatch
 import shutil,os
 import time
-with open("Organisation\serie_en_double.txt","w") as A:
+with open("Organisation/serie_en_double.txt","w") as A:
     A.write("")
 
 def Liste_elt(lien,name=""):
@@ -27,10 +27,10 @@ def Dico_elt(Dico,elt):
 def recherche(Dico):
     for cle in Dico:
         if len(Dico[cle][1])>0:
-            with open("Organisation\serie_en_double.txt","a") as A:
+            with open("Organisation/serie_en_double.txt","a") as A:
                 A.write("\nLa serie "+cle+" de "+Dico[cle][0]+" en double dans "+str(Dico[cle][1])+"\n")
-            with open("Organisation\serie_en_double_Perma.txt","a") as A:
-                with open("Organisation\serie_en_double.txt","r") as B:
+            with open("Organisation/serie_en_double_Perma.txt","a") as A:
+                with open("Organisation/serie_en_double.txt","r") as B:
                     A.write(B.read())
                     
 List_Principal=[]

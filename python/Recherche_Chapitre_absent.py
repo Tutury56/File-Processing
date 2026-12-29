@@ -57,7 +57,7 @@ def write_csv(list_ext):
         else:
             Chap_abs += "NoSerie"
         
-    write_in_file("Organisation\Recherche_Chapitre_absent.csv", Chap_abs, "w")
+    write_in_file("Organisation/Recherche_Chapitre_absent.csv", Chap_abs, "w")
     return 0
 
 def main():
@@ -71,7 +71,7 @@ def main():
 
 def read_csv(list_ext):
     readcsv = ""
-    with open("Organisation\Recherche_Chapitre_absent.csv","r") as Chap_abs:
+    with open("Organisation/Recherche_Chapitre_absent.csv","r") as Chap_abs:
         readcsv = Chap_abs.read()
 
     splt_ext = readcsv.split("|e|")
@@ -128,6 +128,6 @@ def read_csv(list_ext):
                         for i in range(1,len(listage)):
                             if listage[i]-listage[i-1]>1:
                                 A+=("il manque "+str(listage[i]-listage[i-1]-1)+" chapitre entre les chapitres "+str(listage[i-1])+" et "+str(listage[i])+" de la serie "+Name.decode("utf-8")+" dans l'extension "+val+"\n")
-                    write_in_file("Organisation\Recherche_Chapitre_absent.txt",A)
+                    write_in_file("Organisation/Recherche_Chapitre_absent.txt",A)
             listage=[]
         val=liste
