@@ -68,4 +68,4 @@ The original 2024–2025 code is in the first commit; later commits port it to P
 
 ## Author
 
-Arthur Youinou — computer engineering student at EPITA · [LinkedIn](https://www.linkedin.com/in/arthur-youinou-448667290/)
+Arthur Youinou — computer engineering student at EPITA · [LinkedIn](https://www.linkedin.com/in/arthur-youinou/)
