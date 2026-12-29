@@ -25,7 +25,7 @@ With hundreds of series, duplicates, interrupted downloads and missing chapters 
 | `python/Sup_Doublons.py` | Deletes the reviewed duplicates |
 | `python/Anti_Temporaire.py` | Removes `*_tmp` folders left by interrupted downloads and logs them |
 | `python/Serie_en_Doublons.py` | Finds series downloaded from several sources |
-| `python/Recherche_Chapitre_absent.py` | Extracts chapter numbers and lists missing ones *(work in progress)* |
+| `python/Recherche_Chapitre_absent.py` | Extracts chapter numbers and lists missing ones |
 | `bash/orga.sh` | Bash rewrite: per-series chapter count and temporary-file detection |
 
 Nothing is deleted without a review step: duplicates are first moved aside, then removed by a separate script.
@@ -35,23 +35,19 @@ Nothing is deleted without a review step: duplicates are first moved aside, then
 Run from the root of the library (the folder containing the `… (EN)` / `… (FR)` sources):
 
 ```bash
-mkdir -p Organisation
-python3 python/Anti_Temporaire.py
-python3 python/Anti_Doublons.py
-python3 python/Serie_en_Doublons.py
-bash bash/orga.sh
+python3 path/to/python/Organisation.py     # full run, writes Rapport.txt
+cd Organisation && python3 Sup_Doublons.py # after reviewing Organisation/Doublons/, delete the duplicates
+bash path/to/bash/orga.sh                  # optional: chapter count and temp files per series
 ```
 
-Current status (tested with Python 3 on Linux):
+Example report on a test library:
 
-| Script | Status |
-|---|---|
-| `Anti_Temporaire.py` | ✅ works |
-| `Anti_Doublons.py` | ✅ works — but report files get Windows-style names (`Organisation\Doublons.txt`) on Linux |
-| `Serie_en_Doublons.py` | ✅ works — same path issue |
-| `bash/orga.sh` | ✅ works |
-| `Organisation.py` | ❌ Python 2 syntax (`exec A.read()`), fails on Python 3 |
-| `Recherche_Chapitre_absent.py` | ❌ unfinished: `main()` is never called and the comparison step is incomplete |
+```
+Chapitre Absent :
+il manque 2 chapitre(s) entre les chapitres 2 et 5 de la serie Serie A dans l'extension Webtoons.com (EN)
+```
+
+Status (tested with Python 3 on Linux): all scripts work.
 
 ## History
 
@@ -59,13 +55,13 @@ Current status (tested with Python 3 on Linux):
 - **2025**: missing-chapter detection and a single report.
 - **2026**: started porting the logic to Bash, with a C version planned.
 
-This is my original code, kept as written: it shows where I started.
+The original 2024–2025 code is in the first commit; later commits port it to Python 3 and finish missing-chapter detection.
 
 ## Known limitations & roadmap
 
-- [ ] Port to Python 3 (`exec open(...).read()` and `.decode()` are Python 2 leftovers)
-- [ ] Replace hard-coded Windows paths (`"Organisation\\..."`) with `pathlib` so it runs on Linux, macOS and Windows
-- [ ] Finish `Recherche_Chapitre_absent.py` (the read/compare step is incomplete)
+- [x] Port to Python 3
+- [x] Replace hard-coded Windows paths with portable paths
+- [x] Finish missing-chapter detection (rewritten in 2026)
 - [ ] Turn the scripts into functions with a `main()` instead of chaining them with `exec`
 - [ ] Add a `--dry-run` mode and unit tests on a fake library
 - [ ] C version of the scan for very large libraries
