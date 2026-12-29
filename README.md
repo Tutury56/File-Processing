@@ -36,9 +36,22 @@ Run from the root of the library (the folder containing the `… (EN)` / `… (F
 
 ```bash
 mkdir -p Organisation
-python python/Organisation.py
+python3 python/Anti_Temporaire.py
+python3 python/Anti_Doublons.py
+python3 python/Serie_en_Doublons.py
 bash bash/orga.sh
 ```
+
+Current status (tested with Python 3 on Linux):
+
+| Script | Status |
+|---|---|
+| `Anti_Temporaire.py` | ✅ works |
+| `Anti_Doublons.py` | ✅ works — but report files get Windows-style names (`Organisation\Doublons.txt`) on Linux |
+| `Serie_en_Doublons.py` | ✅ works — same path issue |
+| `bash/orga.sh` | ✅ works |
+| `Organisation.py` | ❌ Python 2 syntax (`exec A.read()`), fails on Python 3 |
+| `Recherche_Chapitre_absent.py` | ❌ unfinished: `main()` is never called and the comparison step is incomplete |
 
 ## History
 
